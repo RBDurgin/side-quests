@@ -1,0 +1,303 @@
+:root {
+  --bg: #0b0c12;
+  --text: #f3f4f8;
+  --muted: #b9bdcc;
+  --accent: #ffd34d;
+  --display: 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+header {
+  position: absolute;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  left: clamp(1rem, 4vw, 4rem);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.9);
+  pointer-events: none;
+}
+
+header h1 {
+  margin: 0;
+  font: italic 800 1.6rem/1.1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 100%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+}
+
+/* Darkens the art behind the text so it stays readable over any cover. */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(11 12 18 / 0.88) 0%, rgb(11 12 18 / 0.55) 30%, transparent 55%),
+    linear-gradient(to top, var(--bg) 0%, transparent 40%),
+    linear-gradient(to bottom, rgb(11 12 18 / 0.75) 0%, transparent 22%);
+}
+
+.info {
+  position: relative;
+  z-index: 1;
+  width: min(36rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1rem clamp(1rem, 4vw, 4rem) 1.5rem;
+}
+
+.info > * {
+  margin: 0 0 0.75rem;
+}
+
+.count {
+  font: 700 0.85rem var(--display);
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+h2 {
+  font: italic 800 clamp(2.2rem, 6vw, 4.5rem) / 0.98 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.description {
+  color: var(--text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(11 12 18 / 0.6);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.desktop-note {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0;
+}
+
+.play {
+  padding: 0.7rem 2.75rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #0b0c12;
+  font: italic 800 1.35rem var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.play:hover {
+  filter: brightness(1.12);
+}
+
+.source {
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+nav {
+  padding: 0.75rem clamp(1rem, 4vw, 4rem) max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.strip {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 6px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.strip li {
+  flex: 0 0 9.5rem;
+  min-width: 0;
+}
+
+.thumb {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  opacity: 0.55;
+}
+
+.thumb span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.thumb:hover img {
+  opacity: 0.85;
+}
+
+.thumb[aria-current] {
+  color: var(--text);
+}
+
+.thumb[aria-current] img {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Portrait screens: art on top, text below, so a 16:9 cover is not cropped to a sliver. */
+@media (max-aspect-ratio: 1/1) {
+  .panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cover {
+    position: static;
+    flex: 0 0 38%;
+    height: 38%;
+  }
+
+  /* Only the header needs help here: darken the top of the art behind it. */
+  .panel::after {
+    background: linear-gradient(to bottom, rgb(11 12 18 / 0.8), transparent 12%);
+  }
+
+  .info {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  .strip li {
+    flex-basis: 6rem;
+  }
+}
+
+/* Touch-only devices. */
+@media (hover: none) and (pointer: coarse) {
+  .desktop-note {
+    display: block;
+  }
+}
+
+/* Short landscape screens, such as a phone on its side. */
+@media (max-height: 500px) {
+  .description,
+  .count,
+  .thumb span {
+    display: none;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .strip li {
+    flex-basis: 5rem;
+  }
+}
